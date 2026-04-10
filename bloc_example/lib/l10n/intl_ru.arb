@@ -1,0 +1,16 @@
+{
+  "@@locale": "ru",
+  "inn_hint": "Введите ИНН",
+  "not_found_message": "Организации не найдены",
+  "error_message": "Что-то пошло не так",
+  "details_title":"Информация",
+  "details_description_title":"Описание организации",
+  "name_label":"Название",
+  "ogrn_label":"ОГРН",
+  "kpp_label":"КПП",
+  "adress_label":"Адрес",
+  "search_title":"Поиск организации по ИНН",
+  "navigation_error":"Ошибка навигации",
+  "page_not_found":"Страница не найдена"
+
+}
