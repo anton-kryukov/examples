@@ -133,6 +133,53 @@ void main() {
     expect(kanbanRepository.saveRequests, [(102, 1, 3)]);
   });
 
+  test('moves kanban task up inside same column', () async {
+    kanbanRepository.tasks = const [
+      KanbanTask(
+        indicatorToMoId: 10,
+        parentId: 1,
+        name: 'Папка Продажи',
+        order: 1,
+      ),
+      KanbanTask(
+        indicatorToMoId: 101,
+        parentId: 1,
+        name: 'Подготовить договор',
+        order: 1,
+      ),
+      KanbanTask(
+        indicatorToMoId: 102,
+        parentId: 1,
+        name: 'Согласовать бюджет',
+        order: 2,
+      ),
+      KanbanTask(
+        indicatorToMoId: 103,
+        parentId: 1,
+        name: 'Отправить счет',
+        order: 3,
+      ),
+    ];
+
+    final cubit = KanbanCubit(kanbanRepository: kanbanRepository);
+
+    await cubit.loadBoard();
+    await cubit.moveTask(taskId: 103, targetParentId: 1, targetIndex: 1);
+
+    expect(kanbanRepository.saveRequests, [(103, 1, 2)]);
+
+    final sourceColumn = cubit.state.columns.firstWhere(
+      (column) => column.parentId == 1,
+    );
+
+    expect(sourceColumn.tasks.map((task) => task.indicatorToMoId).toList(), [
+      10,
+      103,
+      101,
+      102,
+    ]);
+  });
+
   test('queues task moves without blocking next drag action', () async {
     kanbanRepository.tasks = const [
       KanbanTask(

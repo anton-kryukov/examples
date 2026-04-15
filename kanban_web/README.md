@@ -68,6 +68,26 @@ flutter run -d chrome
 
 По умолчанию приложение использует `https://api.dev.kpi-drive.ru`
 
+## Web debug и CORS
+
+Приложение ходит напрямую в KPI Drive, поэтому в обычном Flutter Web debug браузер может блокировать запросы из-за CORS.
+
+Для локальной отладки это можно обойти запуском Chrome с отключённой web security:
+
+```bash
+flutter run -d chrome --web-browser-flag="--disable-web-security" --web-browser-flag="--user-data-dir=/tmp/chrome_dev_session"
+```
+Или добавить 
+'--disable-web-security', после '--disable-extensions',
+в файле flutter\packages\flutter_tools\lib\src\web\chrome.dart
+Может понадобиться удаление flutter\bin\cache\flutter_tools.stamp
+
+Важно:
+
+- это подходит только для локального debug-режима
+- не стоит использовать такой запуск для обычного браузера и повседневной работы
+- для production-сценария корректное решение проблемы CORS требует backend/proxy на стороне сервера
+
 ## Проверка
 
 ```bash
@@ -79,7 +99,7 @@ flutter test
 
 - загрузку доски
 - перемещение задачи между колонками
-- перемещение задачи вниз внутри колонки
+- перемещение задачи вверх и вниз внутри колонки
 - очередь сохранения без блокировки следующего drag
 - запрет на перемещение папки в саму себя
 
