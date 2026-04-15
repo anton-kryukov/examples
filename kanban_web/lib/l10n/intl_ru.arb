@@ -1,0 +1,32 @@
+{
+  "@@locale": "ru",
+  "kanban_load_error": "Не удалось загрузить задачи",
+  "retry_button": "Повторить",
+  "kanban_title": "Канбан-доска",
+  "kanban_subtitle": "Оперативное управление задачами и статусами",
+  "kanban_columns_count": "{count} колонок",
+  "@kanban_columns_count": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "kanban_drag_hint": "Перетаскивайте карточки между колонками и внутри колонки. Изменения сохраняются сразу.",
+  "kanban_tasks_count": "{count} задач",
+  "@kanban_tasks_count": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "kanban_board_load_failed": "Не удалось загрузить канбан-доску",
+  "kanban_changes_saved": "Изменения сохранены",
+  "kanban_move_save_failed": "Не удалось сохранить перемещение. Позиция восстановлена.",
+  "kanban_folder_move_into_itself": "Нельзя переместить папку в саму себя.",
+  "kanban_folder_title": "Папка {id}",
+  "@kanban_folder_title": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "navigation_error":"Ошибка навигации",
+  "page_not_found":"Страница не найдена"
+}
